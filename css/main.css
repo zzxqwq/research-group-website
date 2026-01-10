@@ -24,24 +24,6 @@ body {
   padding: 0 20px;
 }
 
-/* Quick mobile navbar shrink */
-@media (max-width: 768px) {
-  .navbar {
-    padding: 0.45rem 0; /* reduce vertical size */
-  }
-  .navbar-brand {
-    font-size: 1.05rem; /* smaller brand */
-  }
-  .nav-links {
-    gap: 0.8rem;
-    font-size: 0.95rem;
-  }
-  /* reduce home hero top spacing so content starts higher */
-  .home-section {
-    height: calc(100vh - 48px); /* compensate a smaller navbar */
-  }
-}
-
 /* Home Section */
 .home-section {
   height: 100vh;
@@ -482,3 +464,4 @@ html { scroll-behavior: smooth; }
 /* Ensure long publication text wraps nicely */
 
 .publication-item p { white-space: normal; word-break: break-word; }
+
