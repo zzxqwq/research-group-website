@@ -1,0 +1,465 @@
+/* css/main.css
+   Complete stylesheet for the site (updated: adds styles for publication groups & toggles)
+   (Replace your current css/main.css with this file)
+*/
+
+/* Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  overflow-x: hidden;
+  background: #f6f8fb;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Home Section */
+.home-section {
+  height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-align: center;
+}
+
+.hs-content {
+  z-index: 2;
+  position: relative;
+}
+
+.hs-text-2 {
+  font-size: 4rem;
+  font-weight: 300;
+  margin-bottom: 1rem;
+  animation: fadeInUp 1s ease-out;
+}
+
+.hs-text-6 {
+  font-size: 1.5rem;
+  opacity: 0.95;
+  animation: fadeInUp 1s ease-out 0.5s both;
+}
+
+/* Navigation */
+.navbar {
+  background: rgba(44, 62, 80, 0.95);
+  padding: 1rem 0;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+.navbar-brand {
+  color: white;
+  text-decoration: none;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #3498db;
+}
+
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Sections */
+.section {
+  padding: 4rem 0;
+  margin-top: 60px;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.section-title-heading {
+  font-size: 2.5rem;
+  color: #2c3e50;
+  margin-bottom: 1rem;
+}
+
+.section-title-more {
+  color: #7f8c8d;
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+/* About Section */
+.about-section {
+  background: white;
+}
+
+.row {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+.col-sm-6 {
+  flex: 1;
+}
+
+.skillbars {
+  margin-top: 2rem;
+}
+
+.skillbar-container {
+  margin-bottom: 2rem;
+}
+
+.skillbar-title {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #2c3e50;
+}
+
+.skillbar {
+  height: 8px;
+  background: #ecf0f1;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.skillbar-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #3498db, #2980b9);
+  width: 100%;
+  animation: skillProgress 2s ease-out;
+}
+
+/* Facts Section */
+.facts-section {
+  background: #f8f9fa;
+  text-align: center;
+  padding: 3rem 0;
+}
+
+.fact-item {
+  flex: 1;
+  margin: 1rem;
+}
+
+.fact-number {
+  font-size: 3rem;
+  font-weight: bold;
+  color: #3498db;
+  margin-bottom: 0.5rem;
+}
+
+.fact-text {
+  color: #7f8c8d;
+}
+
+.facts-row {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+}
+
+/* Services Section (used for profile) */
+.services-section {
+  background: white;
+}
+
+/* Services grid */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 2rem;
+}
+@media (max-width: 992px) {
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .services-grid { grid-template-columns: 1fr; }
+}
+
+.services-item {
+  background: #f8f9fa;
+  padding: 2rem;
+  border-radius: 10px;
+  border-left: 4px solid #3498db;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.services-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.services-item-title {
+  font-size: 1.3rem;
+  color: #2c3e50;
+  margin-bottom: 1rem;
+}
+
+.services-item-text {
+  color: #555;
+  line-height: 1.6;
+}
+
+/* Publications Section (grouped + collapsible) */
+.publications-section {
+  background: #f8f9fa;
+}
+
+/* Group wrapper */
+.pub-group {
+  margin-bottom: 1.25rem;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid rgba(21,35,52,0.04);
+  box-shadow: 0 6px 18px rgba(21,35,52,0.02);
+}
+
+/* header that toggles group */
+.group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1rem;
+  background: linear-gradient(90deg,#f7fbff,#ffffff);
+  cursor: pointer;
+  user-select: none;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+}
+.group-header h3 { font-size: 1.15rem; color: #16324a; margin: 0; font-weight: 600; }
+.group-count { color: #7f8c8d; margin-left: 0.5rem; font-size: 0.95rem; }
+.group-toggle-indicator { margin-left: 0.75rem; color: #7f8c8d; transition: transform .25s ease; }
+
+/* content area that collapses */
+.group-content {
+  padding: 0.85rem 1rem;
+  display: block;
+  opacity: 1;
+  max-height: none; /* will be controlled by JS for animation */
+  transition: max-height .35s ease, opacity .35s ease;
+}
+
+/* collapsed state */
+.pub-group.group-collapsed .group-toggle-indicator { transform: rotate(-90deg); }
+.pub-group.group-collapsed .group-content { padding-top: 0; padding-bottom: 0; }
+
+/* inside content */
+.publication-year {
+  font-size: 1.05rem;
+  color: #2c3e50;
+  margin: 0.6rem 0 0.4rem;
+  border-bottom: 2px solid #e9eef8;
+  padding-bottom: 0.4rem;
+}
+
+.publication-item {
+  background: transparent;
+  padding: 0.7rem 0;
+  margin-bottom: 0.45rem;
+  border-radius: 6px;
+  border-left: 0;
+  box-shadow: none;
+}
+
+.publication-item p {
+  margin: 0;
+  color: #222;
+  line-height: 1.45;
+}
+
+/* style for journal names: italic + bold */
+.pub-journal {
+  font-style: italic;
+  font-weight: 700;
+}
+
+/* small helper */
+.muted { color: #7f8c8d; font-size: 0.95rem; }
+
+/* Research Areas Section */
+.research-section {
+  background: white;
+}
+
+.research-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.research-item {
+  background: #f8f9fa;
+  padding: 2rem;
+  border-radius: 10px;
+  transition: transform 0.3s ease;
+}
+
+.research-item:hover {
+  transform: translateY(-5px);
+}
+
+.research-item h3 {
+  color: #2c3e50;
+  margin-bottom: 1rem;
+}
+
+/* Contact Section */
+.contact-section {
+  background: #2c3e50;
+  color: white;
+}
+
+.contact-section .section-title-heading {
+  color: white;
+}
+
+.contact-section .section-title-more {
+  color: #bdc3c7;
+}
+
+/* Footer */
+.footer-section {
+  background: #34495e;
+  color: white;
+  text-align: center;
+  padding: 2rem 0;
+}
+
+.footer-logo {
+  margin-bottom: 1rem;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes skillProgress {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+.fadeInUp { animation: fadeInUp 0.6s ease-out; }
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .hs-text-2 { font-size: 2.5rem; }
+  .row { flex-direction: column; }
+  .nav-links { flex-direction: column; gap: 1rem; }
+  .navbar-container { flex-direction: column; }
+  .facts-row { flex-direction: column; }
+}
+
+/* Smooth scrolling */
+html { scroll-behavior: smooth; }
+
+/* Add some visual polish */
+.section:nth-child(even) { background: #f8f9fa; }
+.section:nth-child(odd) { background: white; }
+
+/* Profile-specific (original) */
+.profile-cv {
+  background: #ffffff;
+  padding: 1.25rem;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  color: #222;
+  line-height: 1.7;
+}
+
+.profile-list { margin-top: 1rem; list-style: disc; padding-left: 1.5rem; color: #222; }
+.profile-links a { color: #2980b9; text-decoration: none; }
+
+/* Professor card */
+.profile-card {
+  padding: 1.5rem 1.5rem 1.75rem 1.75rem;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.98), #fbfdff);
+  border: 1px solid rgba(41,128,185,0.09);
+  box-shadow: 0 10px 30px rgba(21,35,52,0.04);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+}
+
+.profile-card::before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  bottom: 16px;
+  width: 4px;
+  background: linear-gradient(180deg, rgba(41,128,185,0.16), rgba(41,128,185,0.05));
+  border-radius: 2px;
+}
+
+.profile-card .profile-inner { margin-left: 28px; }
+
+.editorial-list {
+  margin-top: 12px;
+  padding: 1rem;
+  background: #ffffff;
+  border-radius: 10px;
+  border: 1px solid rgba(21,35,52,0.04);
+  box-shadow: 0 6px 18px rgba(21,35,52,0.02);
+  color: #222;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+.team-separator {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(41,128,185,0.06), rgba(0,0,0,0.03));
+  margin: 2rem 0;
+  border-radius: 2px;
+}
+
+/* Avatar utility (optional) */
+.profile-avatar {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(41,128,185,0.08);
+  box-shadow: 0 6px 18px rgba(21,35,52,0.06);
+  flex-shrink: 0;
+}
+
+/* Ensure long publication text wraps nicely */
+.publication-item p { white-space: normal; word-break: break-word; }
